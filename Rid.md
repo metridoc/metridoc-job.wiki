@@ -1,0 +1,1 @@
+the Rid source code is located at https://github.com/metridoc/metridoc-grails-rid.git

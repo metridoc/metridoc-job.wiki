@@ -1,0 +1,3 @@
+MetriDoc's migration to GitHub has been a work in progress.  To do this properly, please follow the instructions [here](https://help.github.com/articles/importing-from-subversion).  Although we have been trying to be diligent with tagging after moving to github, we were not necessarily great with this in the past.  So when using the svn2git tool, just run it against the location of the project without tags or branches.  To do this, use `svn2git http://svn.example.com/path/to/repo --rootistrunk`  
+
+Please note- in the github instructions, in the line `git remote add origin git@github.com:GITHUB_USERNAME/REPO_NAME.git` GITHUB_USERNAME does NOT refer to your username, but rather the username that created the repository, which may be the name of a group instead. 
