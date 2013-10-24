@@ -2,7 +2,7 @@ Most MetriDoc projects consist of a job and optionally some kind of view.  The j
 
 #### MetriDoc Command Line
 
-The quickest way to get started is with the command line interface.  If you have access to a bash enabled terminal, you can call `curl -s https://raw.github.com/metridoc/metridoc-job-cli/master/src/etc/install-mdoc.sh | sh`.  This will download and install the command line utility under `HOME/.metridoc/cli`.  Going forward, you can use this script to upgrade metridoc as well.  So instead of coming here to copy and paste the curl command, you could put the following into you `.bash_profile`
+The quickest way to get started is with the command line interface.  If you have access to a bash enabled terminal, you can call `curl -s https://raw.github.com/metridoc/metridoc-job/master/metridoc-job-cli/src/etc/install-mdoc.sh | sh`.  This will download and install the command line utility under `HOME/.metridoc/cli`.  Going forward, you can use this script to upgrade metridoc as well.  So instead of coming here to copy and paste the curl command, you could put the following into you `.bash_profile`
 
 ```bash
 function upgradeMetridoc {
