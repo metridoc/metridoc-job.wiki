@@ -32,7 +32,7 @@ cd metridoc-job-cli
 ./gradlew installApp
 ```  
 
-After running these steps, the command line utility will be available in `build/install/mdoc`.  Set your PATH variable to `build/install/mdoc/bin` and you will be ready to go.
+After running these steps, the command line utility will be available in `metridoc-job-cli/build/install/mdoc`.  Set your PATH variable to `build/install/mdoc/bin` and you will be ready to go.
 
 To make sure mdoc is working simply type `mdoc` on the command line.  You should get some usage information.  
 
