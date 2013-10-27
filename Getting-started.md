@@ -1,4 +1,13 @@
-Most MetriDoc projects consist of a job and optionally some kind of view.  The jobs are written in groovy and ran by the MetriDoc command line interface or with straight groovy, while the views are grails plugins.  Sometimes very complex or legacy jobs might be written in the grails framework, but most of the time they are written in straight groovy.  To get started, all you need is Java and some database to store the data you are trying to migrate.  MetriDoc has been tested on MySql in production and H2 during testing; millage may vary if its used on other databases.  Although visualizing the data is not MetriDoc's primary focus, some tooling is built around grails to do some very basic web based reporting if you want to.  In general MetriDoc tries to help with integrating data, but doesn't try to make any assumptions about how a user wants to look at it.  
+Most MetriDoc projects consist of a job and optionally some kind of view.  The jobs are written in groovy and ran by the MetriDoc command line interface or with straight groovy, while the views are grails plugins.  Metridoc makes no assumptions about how the data is viewed, so the views provided in our repository could be considered more as examples / optional as opposed to the authoritative view of MetriDoc data.  Additionally, some of the views are fairly Penn specific and may require some programmatic intervention to install in other institutions.  Since metridoc generally targets a relational database as its ultimate destination, any technology can be used to display and output its data.
+
+### Requirements ###
+Java 7
+
+### Recommended ###
+*nix system
+MySql as target database
+
+Some effort has been put into testing MetriDoc on Windows.  It does build and pass all unit tests on Windows, but has not been used in production.  
 
 #### MetriDoc Command Line
 
