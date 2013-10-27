@@ -38,7 +38,7 @@ To make sure mdoc is working simply type `mdoc` on the command line.  You should
 
 #### Running a Script
 
-`mdoc` is nothing more than a groovy wrapper with some extra libraries.  So anything you can do in groovy you can do in with `mdoc`.  Therefore the simplest hello world script would be `println "Hello World"`.  Assuming you put this into the file `hello.groovy`, you could run `mdoc hello.groovy`.
+`mdoc` is nothing more than a groovy wrapper with some extra libraries.  So anything you can do in groovy you can do in with `mdoc`.  Therefore the simplest hello world script would be `println "Hello World"`.  Assuming you put this into the file `hello.groovy`, you could run `mdoc hello.groovy`.  Or just run `mdoc http://goo.gl/0D0aFP` (mdoc can run remote scripts).
 
 
 
