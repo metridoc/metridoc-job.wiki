@@ -1,4 +1,4 @@
-Most MetriDoc projects consist of a job and optionally some kind of view.  The jobs are written in groovy and ran by the MetriDoc command line interface or with straight groovy, while the views are grails plugins.  Metridoc makes no assumptions about how the data is viewed, so the views provided in our repository could be considered more as examples / optional as opposed to the authoritative view of MetriDoc data.  Additionally, some of the views are fairly Penn specific and may require some programmatic intervention to install in other institutions.  Since metridoc generally targets a relational database as its ultimate destination, any technology can be used to display and output its data.
+Most MetriDoc projects consist of a job and optionally some kind of view.  The jobs are written in groovy and ran by the MetriDoc command line interface or with straight groovy, while the views are grails plugins.  Metridoc makes no assumptions about how the data is viewed, so the views provided in our repository could be considered more as examples / optional as opposed to the authoritative view of MetriDoc data.  Additionally, some of the views are fairly Penn specific and may require some programmatic intervention to install in other institutions.  Since metridoc generally targets a relational database as its ultimate destination, any technology can be used to display and output the data.
 
 ### Requirements ###
 * Java 7
@@ -7,7 +7,12 @@ Most MetriDoc projects consist of a job and optionally some kind of view.  The j
 * nix system
 * MySql as target database
 
-Some effort has been put into testing MetriDoc on Windows.  It does build and pass all unit tests on Windows, but has not been used in production.  
+Some effort has been put into testing MetriDoc on Windows.  It does build and pass all unit tests, but has not been used in production.  In theory MetriDoc, can consume and populate any database, but the code has only been run on MySql and H2 (for testing only) as the target databases, so milage may vary.  
+
+#### Current State of Code
+
+Right now we are in the process of moving all MetriDoc code to github and consolidating it into 2 repositories.  If you look in the [repo](http://github.com/metridoc) you will see more than 2 repositories.
+Our short term goal is to get all repos related to the commandline tool (prepended with `metridoc-job-`) into [metridoc-job](http://github.com/metridoc/metridoc-job) and all views / grails code (prepended with `metridoc-grails-`) under [metridoc-grails](http://github.com/metridoc/metridoc-grails).  That said the core libraries for the command line utility has been fully migrated under `metridoc-job` and can be used now.  If you are using a legacy part of metridoc that has recently migrated into this setup, you can access the version before the migration at `http://github.com/metridoc-archives`.
 
 #### MetriDoc Command Line
 
@@ -15,7 +20,7 @@ The quickest way to get started is with the command line interface.  If you have
 
 ```bash
 function upgradeMetridoc {
-	curl -s https://raw.github.com/metridoc/metridoc-job-cli/master/src/etc/install-mdoc.sh | sh
+	curl -s https://raw.github.com/metridoc/metridoc-job-cli/master/install-mdoc.sh | sh
 }
 ```
 
