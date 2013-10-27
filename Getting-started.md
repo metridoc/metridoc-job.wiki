@@ -7,16 +7,16 @@ Most MetriDoc projects consist of a job and optionally some kind of view.  The j
 * nix system
 * MySql as target database
 
-Some effort has been put into testing MetriDoc on Windows.  It does build and pass all unit tests, but has not been used in production.  In theory MetriDoc, can consume and populate any database, but the code has only been run on MySql and H2 (for testing only) as the target databases, so milage may vary.  
+Some effort has been put into testing MetriDoc on Windows.  It does build and pass all unit tests, but has not been used in production.  In theory MetriDoc, can consume and populate any database, but the code has only been run on MySql and H2 (for testing only) as the target databases, so mileage may vary.  
 
 #### Current State of Code
 
 Right now we are in the process of moving all MetriDoc code to github and consolidating it into 2 repositories.  If you look in the [repo](http://github.com/metridoc) you will see more than 2 repositories.
-Our short term goal is to get all repos related to the commandline tool (prepended with `metridoc-job-`) into [metridoc-job](http://github.com/metridoc/metridoc-job) and all views / grails code (prepended with `metridoc-grails-`) under [metridoc-grails](http://github.com/metridoc/metridoc-grails).  That said the core libraries for the command line utility has been fully migrated under `metridoc-job` and can be used now.  If you are using a legacy part of metridoc that has recently migrated into this setup, you can access the version before the migration at `http://github.com/metridoc-archives`.
+Our short term goal is to get all repos related to the command line tool (prepended with `metridoc-job-`) into [metridoc-job](http://github.com/metridoc/metridoc-job) and all views / grails code (prepended with `metridoc-grails-`) under [metridoc-grails](http://github.com/metridoc/metridoc-grails).  That said the core libraries for the command line utility has been fully migrated under `metridoc-job` and can be used now.  If you are using a legacy part of MetriDoc that has recently migrated into this setup, you can access the version before the migration at `http://github.com/metridoc-archives`.
 
-#### MetriDoc Command Line
+#### Installing MetriDoc Command Line Tool
 
-The quickest way to get started is with the command line interface.  If you have access to a bash enabled terminal, you can call `curl -s https://raw.github.com/metridoc/metridoc-job/master/install-mdoc.sh | sh`.  This will download and install the command line utility under `HOME/.metridoc/cli`.  Going forward, you can use this script to upgrade metridoc as well.  So instead of coming here to copy and paste the curl command, you could put the following into you `.bash_profile`
+If you have access to a bash enabled terminal, you can call `curl -s https://raw.github.com/metridoc/metridoc-job/master/install-mdoc.sh | sh`.  This will download and install the command line utility under `HOME/.metridoc/cli`.  Going forward, you can use this script to upgrade metridoc as well.  So instead of coming here to copy and paste the curl command, you could put the following into you `.bash_profile`
 
 ```bash
 function upgradeMetridoc {
@@ -27,7 +27,7 @@ function upgradeMetridoc {
 If you would prefer to use the binary, you can download the binary distribution from bintray [here](https://bintray.com/upennlib/metridoc-distributions) or build the project directly.  To build the command line utility, issue the following commands:
 
 ```bash
-git clone https://github.com/metridoc/metridoc-job-cli.git
+git clone https://github.com/metridoc/metridoc-job.git
 cd metridoc-job-cli
 ./gradlew installApp
 ```  
