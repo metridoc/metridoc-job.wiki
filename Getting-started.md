@@ -1,11 +1,11 @@
 Most MetriDoc projects consist of a job and optionally some kind of view.  The jobs are written in groovy and ran by the MetriDoc command line interface or with straight groovy, while the views are grails plugins.  Metridoc makes no assumptions about how the data is viewed, so the views provided in our repository could be considered more as examples / optional as opposed to the authoritative view of MetriDoc data.  Additionally, some of the views are fairly Penn specific and may require some programmatic intervention to install in other institutions.  Since metridoc generally targets a relational database as its ultimate destination, any technology can be used to display and output its data.
 
 ### Requirements ###
-Java 7
+* Java 7
 
 ### Recommended ###
-*nix system
-MySql as target database
+* nix system
+* MySql as target database
 
 Some effort has been put into testing MetriDoc on Windows.  It does build and pass all unit tests on Windows, but has not been used in production.  
 
