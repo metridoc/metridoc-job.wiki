@@ -6,6 +6,7 @@
 * [[Metridoc Plugins]]
 * [[Metridoc Grails Core]]
 * Developer Documentation  
+  * [[Testing Tips]]
   * [[Making Contributions]]
   * [[Importing From SVN]]
   * [[Copyright]]
