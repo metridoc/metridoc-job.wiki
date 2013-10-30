@@ -9,3 +9,7 @@ To run unit tests, either go into the test in Intellij, or run `./gradlew --daem
 **Integrated Tests**
 
 Currently `metridoc-job-cli` is the only module that has integrated tests.  To run an integrated test in Intellij, first run `./gradlew --daemon installApp`, then go into the file and run the test normally.  You may also have to mark the groovy directory as a test root.  To run the integrated tests at the command line, do `./gradlew --daemon integTests`.  To run a single test do `./gradlew --daemon integTests -DintegTests.single=<test name>`.
+
+**Building the CLI tool**
+
+If you would rather use the command line utility in its current form, you can run `./gradlew --daemon installApp`.  Then to run the binary, simply do `./metridoc-job-cli/build/install/mdoc/bin/mdoc <options>`.
