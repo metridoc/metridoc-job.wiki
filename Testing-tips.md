@@ -1,4 +1,4 @@
-At the root of the project, you have `gradlew`.  This is a bash script that will install and run gradle for you.  
+At the root of the project, you have `gradlew`.  This is a bash script that will install and run gradle for you in addition to running the tests.  
 
 Unit Tests
 ----------
