@@ -28,7 +28,7 @@ If you would prefer to use the binary, you can download the binary distribution 
 
 ```bash
 git clone https://github.com/metridoc/metridoc-job.git
-cd metridoc-job-cli
+cd metridoc-job
 ./gradlew installApp
 ```  
 
