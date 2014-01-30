@@ -99,7 +99,7 @@ Despite foobar and bar both depending on foo, foo only ran once.  Say foo needed
 a `configure()` method is provided to load the default configuration at `~/.metridoc/MetridocConfig.groovy` and parse any command line arguments.
 
 ```groovy
-//mdoc https://raw.github.com/metridoc/metridoc-job/master/metridoc-job-cli/src/recipes/basics/CommandLine.groovy --foo --bar=bam
+//mdoc https://raw.github.com/metridoc/metridoc-job/master/metridoc-job-cli/src/recipes/basics/CommandLine.groovy --foo --bar=bam nonFlagParam
 
 configure()
 
@@ -108,7 +108,7 @@ println argsMap.bar
 println argsMap.params
 ```
 
-output should be something similar to
+Assuming you run the script with ` --foo --bar=bam nonFlagParam` output should be something similar to
 
 ```
 13:30:57 INFO  - Running CommandLine.groovy at Thu Jan 30 13:30:57 EST 2014
