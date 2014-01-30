@@ -171,4 +171,8 @@ environments {
 
 ```
 
-When running a job, the environment can be triggered with the `--env=<environment>` flag.  Since production and development are so common, `--env=prod` and `--env=dev` shortcuts are available.  If you want to use another config file to override the default one, use `--config=<path to config>`.  If you don't want to use the default config file, simply pass `--mergeMetridocConfig=false`.  And finally, you can override any argument on the command line by doing something like `--config.dataSource.username=bob`.  
+When running a job, the environment can be triggered with the `--env=<environment>` flag.  Since production and development are so common, `--env=prod` and `--env=dev` shortcuts are available.  If you want to use another config file to override the default one, use `--config=<path to config>`.  If you don't want to use the default config file, simply pass `--mergeMetridocConfig=false`.  And finally, you can override any argument on the command line by doing something like `--config.dataSource.username=bob`.
+
+#### Next Steps
+
+Checkout the [[Scripting API]] for all other methods available to a script and then checkout [[Going Beyond Scripts]]   
