@@ -92,6 +92,29 @@ foobar has run
 13:08:20 INFO  - Finished running StepsDeps.groovy at Thu Jan 30 13:08:20 EST 2014
 ```
 
-Despite foobar and bar both depending on foo, foo only ran once.  Say foo needed to be called again despite already running.  To do this, you can grab the step directly from the [StepManager](https://github.com/metridoc/metridoc-job/blob/master/metridoc-job-core/src/main/groovy/metridoc/core/StepManager.groovy) by writing `manager.stepMap.foo.call()`.
+Despite foobar and bar both depending on foo, foo only ran once.  Say foo needed to be called again despite already running.  To do this, you can grab the step directly from the [StepManager](https://github.com/metridoc/metridoc-job/blob/master/metridoc-job-core/src/main/groovy/metridoc/core/StepManager.groovy) by writing `manager.stepMap.foo.call()`.  
 
+#### Configuration
+
+a `configure()` method is provided to load the default configuration at `~/.metridoc/MetridocConfig.groovy` and parse any command line arguments.
+
+```groovy
+//mdoc https://raw.github.com/metridoc/metridoc-job/master/metridoc-job-cli/src/recipes/basics/CommandLine.groovy --foo --bar=bam
+
+configure()
+
+println argsMap.foo
+println argsMap.bar
+println argsMap.params
+```
+
+output should be something similar to
+
+```
+13:30:57 INFO  - Running CommandLine.groovy at Thu Jan 30 13:30:57 EST 2014
+true
+bam
+[nonFlagParam]
+13:30:59 INFO  - Finished running CommandLine.groovy at Thu Jan 30 13:30:59 EST 2014
+```
         
