@@ -1,5 +1,6 @@
 * [[Getting Started]]
 * [[Scripting API]]
+* [[Going Beyond Scripts]]
 * [[Iterator API]]
 * [[Extending Metridoc]]
 * [[Publishing / Installing Jobs]]
