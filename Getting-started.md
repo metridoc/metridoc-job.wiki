@@ -121,4 +121,54 @@ bam
 [nonFlagParam]
 13:30:59 INFO  - Finished running CommandLine.groovy at Thu Jan 30 13:30:59 EST 2014
 ```
-        
+ 
+Frequently a metridoc job will connect to a database.  Normally the connection params will come from `~/.metridoc/MetridocConfig.groovy`.  The format for configuring a data source follows the grails [conventions](http://grails.org/doc/latest/guide/conf.html#dataSource).  Assuming the config contains
+
+```groovy
+dataSource {
+   username = "sa"
+   password = ""
+   url = "jdbc:h2:mem:devDb;MVCC=TRUE;LOCK_TIMEOUT=10000"
+   driverClassName = "org.h2.Driver"
+}
+```
+
+the script will contain a `dataSource` and `sql` variable which are instances of [DataSource](http://docs.oracle.com/javase/7/docs/api/javax/sql/DataSource.html) and [Sql](http://groovy.codehaus.org/api/groovy/sql/Sql.html) respectively.  You can also have more than one database configured by appending `dataSource` with an underscore and the name.  Assuming you have
+
+```groovy
+dataSource_foo {
+   username = "sa"
+   password = ""
+   url = "jdbc:h2:mem:devDb;MVCC=TRUE;LOCK_TIMEOUT=10000"
+   driverClassName = "org.h2.Driver"
+}
+```         
+
+the variable dataSource_foo and sql_foo will be created.  Just like grails, and groovy in general, the configuration also supports environments.  For instance
+
+```groovy
+
+environments {
+
+  development {
+    dataSource {
+      username = "sa"
+      password = ""
+      url = "jdbc:h2:mem:devDb;MVCC=TRUE;LOCK_TIMEOUT=10000"
+      driverClassName = "org.h2.Driver"
+    }
+  }
+
+  production {
+    dataSource {
+      username = "admin"
+      password = ""
+      url = "jdbc:h2:mem:productionDb;MVCC=TRUE;LOCK_TIMEOUT=10000"
+      driverClassName = "org.h2.Driver"
+    }
+  }  
+}
+
+```
+
+When running a job, the environment can be triggered with the `--env=<environment>` flag.  Since production and development are so common, `--env=prod` and `--env=dev` shortcuts are available.  
