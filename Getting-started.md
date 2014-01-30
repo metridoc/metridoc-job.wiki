@@ -44,7 +44,7 @@ To make sure mdoc is working simply type `mdoc` on the command line.  You should
 
 #### Steps
 
-Most jobs consist of 1 or more steps.  When chained together, the steps create a pipeline of work.  
+Most jobs consist of 1 or more steps.  Each step consists of a name, description, optional dependencies and a block of code.  When chained together, the steps create a pipeline of work.  
 
 ```groovy
 //mdoc https://raw.github.com/metridoc/metridoc-job/master/metridoc-job-cli/src/recipes/basics/Steps.groovy
@@ -58,9 +58,40 @@ step(bar: "running bar", depends: "foo") {
 }
 ```
 
+Steps can only be run once, so consider this script:
 
+```groovy
+//mdoc https://raw.github.com/metridoc/metridoc-job/master/metridoc-job-cli/src/recipes/basics/StepsDeps.groovy
 
+step(foo: "running foo") {
+   println "foo has run"
+}
 
+step(bar: "running bar", depends: "foo") {
+   println "bar has run"
+}
 
+step(foobar: "running foobar", depends: ["foo", "bar"]) {
+   println "foobar has run"
+}
+```
+
+running the script will produce output similar to:
+
+```
+13:08:20 INFO  - Running StepsDeps.groovy at Thu Jan 30 13:08:20 EST 2014
+13:08:20 INFO  - profiling [running foobar] start
+13:08:20 INFO  - profiling [running foo] start
+foo has run
+13:08:20 INFO  - profiling [running foo] finished 0:00:00.002
+13:08:20 INFO  - profiling [running bar] start
+bar has run
+13:08:20 INFO  - profiling [running bar] finished 0:00:00.001
+foobar has run
+13:08:20 INFO  - profiling [running foobar] finished 0:00:00.010
+13:08:20 INFO  - Finished running StepsDeps.groovy at Thu Jan 30 13:08:20 EST 2014
+```
+
+Despite foobar and bar both depending on foo, foo only ran once.  Say foo needed to be called again despite already running.  To do this, you can grab the step directly from the [StepManager](https://github.com/metridoc/metridoc-job/blob/master/metridoc-job-core/src/main/groovy/metridoc/core/StepManager.groovy) by writing `manager.stepMap.foo.call()`.
 
         
