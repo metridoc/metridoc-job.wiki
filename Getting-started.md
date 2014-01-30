@@ -56,6 +56,8 @@ step(foo: "running foo") {
 step(bar: "running bar", depends: "foo") {
    println "bar has run"
 }
+
+runStep("bar")
 ```
 
 Steps can only be run once, so consider this script:
@@ -74,6 +76,8 @@ step(bar: "running bar", depends: "foo") {
 step(foobar: "running foobar", depends: ["foo", "bar"]) {
    println "foobar has run"
 }
+
+runStep("foobar")
 ```
 
 running the script will produce output similar to:
