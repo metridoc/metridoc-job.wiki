@@ -20,7 +20,7 @@ If you have access to a bash enabled terminal, you can call `curl -s https://raw
 
 ```bash
 function upgradeMetridoc {
-	curl -s https://raw.github.com/metridoc/metridoc-job-cli/master/install-mdoc.sh | sh
+	curl -s https://raw.github.com/metridoc/metridoc-job/master/install-mdoc.sh | sh
 }
 ```
 
