@@ -47,6 +47,8 @@ To make sure mdoc is working simply type `mdoc` on the command line.  You should
 Most jobs consist of 1 or more steps.  When chained together, the steps create a pipeline of work.  
 
 ```groovy
+//you can run mdoc https://raw.github.com/metridoc/metridoc-job/master/metridoc-job-cli/src/recipes/basics/Steps.groovy
+
 step(foo: "running foo") {
    println "foo has run"
 }
