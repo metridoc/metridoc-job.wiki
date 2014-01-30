@@ -5,7 +5,7 @@ configuration located at `~/.metridoc/MetridocConfig.groovy`. Behind the scenes,
 
 **includeService(Class serviceClass)** - Instantiates a service and injects any command line or binded variables in addition to other previously included services.  A service class can be ANY class with a no arg constructor.  For more details on services see the [[Metridoc Services]] page.  A service can only be included once.  Subsequant calls will just return the same service
 
-**step(Map description, Closure work)** - Creates a step within a pipeline of work.  In addition to the description containing the name of the step, is also can contains a `depends` parameter to describe a workflow.  Unless directly called, each step can only run once.  Please see [[Metridoc Steps]] for more details.
+**step(Map description, Closure work)** - Creates a step within a pipeline of work.  In addition to the description containing the name of the step, is also can contains a `depends` parameter which takes a step name or an array of step names to describe a workflow.  Unless directly called, each step can only run once.  Please see [[Metridoc Steps]] for more details.
 
 **runStep(String stepName)** - Runs a step along with all of its dependencies.
 
