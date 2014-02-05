@@ -4,3 +4,4 @@ This library contains the core library for metridoc scripting.  The library sits
 * [CamelGLite](https://github.com/upenn-libraries/camel-glite)
 * [Hibernate](http://hibernate.org)
 
+Head on over to [[Getting Started]] for more details
