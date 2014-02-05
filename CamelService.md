@@ -35,6 +35,8 @@ assert 3 == sql.firstRow("select count(*) as total from bar").total
 In this example we move data from one table to another.  For simple situations like this where tables have identical structures, `sqletl` only needs the name of the table.  Now consider
 
 ```groovy
+//mdoc https://raw.github.com/metridoc/metridoc-job/master/metridoc-job-cli/src/recipes/beyondScripts/camelExamples/sqletlExample.groovy
+
 sql.execute("create table baz (baz int)")
 
 camelService.consume("sqletl://select foobar as baz from FOO?dataSource=fooBarDataSource") {resultSet ->
