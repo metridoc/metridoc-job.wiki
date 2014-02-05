@@ -36,7 +36,9 @@ The entry into the job is the `metridoc.groovy` file.  You also have the option 
 
 To run the job simply navigate to the root directory and run `mdoc .`.  If you want to access the job aywhere, you can install it by calling `mdoc install .`.  This will put the job under `~/.metridoc/jobs`.  Assuming the root directory is named `metridoc-job-foo`, one can now run the job anywhere by simply running `mdoc foo`.
 
-#### Add documentation
+#### Add README
 
-At the root of the job is a README file.  You can use this to document the job which will be outputted by running `mdoc help .`  if you are in the job directory, or `mdoc help foo` if the job is installed.   
+At the root of the job is a README file.  You can use this to document the job which will be outputted by running `mdoc help .`  if you are in the job directory, or `mdoc help foo` if the job is installed. 
+
+  
 
