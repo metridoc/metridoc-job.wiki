@@ -6,6 +6,7 @@
   *  [[HibernateService]]
 * [[Going Beyond Scripts]]
   * [[Streaming API]]
+  * [Available Libraries]]
   * [[Publishing / Installing Jobs]]
   * [[Creating Services]]
   * [[Job Dependencies]]
