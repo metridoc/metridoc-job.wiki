@@ -71,3 +71,9 @@ Steps in a service can have dependencies just like their scripting version.  Wit
 #### More on injection
 
 Annotations can be used to customize injection.  Applying [InjectArg](../blob/master/metridoc-job-core/src/main/groovy/metridoc/core/InjectArg.groovy) to a field allows a job to change the name of what cli or config params apply to the service.
+
+##### InjectArg reference
+* _cli_ - name of the cli variable to use
+* _config_ - name of the config variable to use.  For instance, applying `foo.bar` to `barFlag` would allow for injecting the value for `foo.bar` in `MetridocConfig.groovy` 
+* _injectByName_ - defaults is true.  Means if `cli` or `config` are not specified, then inject by name.  If set to false then injection will only occur if `cli` or `config` are specified.
+* _ignore_ - default is false.  If true, injection is turned off.
