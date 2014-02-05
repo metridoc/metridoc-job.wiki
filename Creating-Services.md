@@ -62,7 +62,7 @@ value of baz is [foobar]
 10:59:17 INFO  - Finished running ./src/main/groovy/foo.groovy at Wed Feb 05 10:59:17 EST 2014
 ```
 
-By using `bar.Bar` this way, I have separated out the job logic (including steps), from the script.
+By using `bar.Bar` this way, I have separated out the job logic (including steps) from the script.
 
 #### More on steps
 
@@ -77,3 +77,67 @@ Annotations can be used to customize injection.  Applying [InjectArg](../blob/ma
 * _config_ - name of the config variable to use.  For instance, applying `foo.bar` to `barFlag` would allow for injecting the value for `foo.bar` in `MetridocConfig.groovy` 
 * _injectByName_ - defaults is true.  Means if `cli` or `config` are not specified, then inject by name.  If set to false then injection will only occur if `cli` or `config` are specified.
 * _ignore_ - default is false.  If true, injection is turned off.
+
+So changing the example above, we could have
+
+```groovy
+package bar
+
+import metridoc.core.Step
+
+class Bar {
+	@InjectArg(cli = "fooFlag", config = "foo.fooFlag")
+        boolean barFlag = false
+
+        @InjectArg(config = "foo.baz")
+	String baz = "not set"
+
+	@Step(description = "runs bar")
+	void runBar() {
+		if(barFlag) {
+			println "barFlag was set"
+		} 
+		else {
+			println "barFlag was not set"
+		}
+
+		println "value of baz is [$baz]"
+	}
+}
+
+```
+
+To set `barFlag`, we now have to use `-fooFlag` instead of `-barFlag` on the command line.  In `MetridocConfig.groovy`, we would use `foo.fooFlag` instead of `barFlag`.
+
+Now say you wanted to namespace a variable so all configurations start with foo, which would lead to something like this in your `MetridocConfig.groovy` file:
+
+```groovy
+foo {
+  arg1 = 1
+  arg2 = 2
+  arg3 = 3
+}
+```
+
+This means you have to specify the _config_ for [InjectArg](../blob/master/metridoc-job-core/src/main/groovy/metridoc/core/InjectArg.groovy) for every variable.  To get around this, use [InjectArgBase](../blob/master/metridoc-job-core/src/main/groovy/metridoc/core/InjectArgBase.groovy) at the top of the class.  Say we wanted to namespace all the variables for `Bar` with foo.  To do this we would do something like this:
+
+```groovy
+@InjectArgBase("foo")
+class Bar {
+	boolean barFlag = false
+
+	String baz = "not set"
+
+	@Step(description = "runs bar")
+	void runBar() {
+		if(barFlag) {
+			println "barFlag was set"
+		} 
+		else {
+			println "barFlag was not set"
+		}
+
+		println "value of baz is [$baz]"
+	}
+}
+```
