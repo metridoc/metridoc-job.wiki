@@ -66,7 +66,7 @@ By using `bar.Bar` this way, I have separated out the job logic (including steps
 
 #### More on steps
 
-Steps in a service can have dependencies just like their scripting version.  Within the scripting annotation, simply add `depends=["step1", "step2"]`.  Instead of using the method name as the step name, you can specify a name with the name variable.
+Steps in a service can have dependencies just like their scripting version.  Within the scripting annotation, simply add `depends=["step1", "step2"]`.  Instead of using the method name as the step name, you can specify a name with the name variable set in the @Step annotation.
 
 #### More on injection
 
