@@ -5,7 +5,7 @@ git clone -bmetridoc-job-template https://github.com/metridoc/metridoc-job.git &
 (cd metridoc-job && git remote rm origin)
 ```
 
-Rename metridoc-job with whatever name you would want for the job.  The convention is `metridoc-job-<job name>`.  The file structure of teh project should look something like:
+Rename metridoc-job with whatever name you would want for the job.  The convention is `metridoc-job-<job name>`.  The file structure of the project should look something like:
 
 ```
 .
@@ -28,4 +28,7 @@ Rename metridoc-job with whatever name you would want for the job.  The conventi
             └── SomeSpec.groovy
 ```  
 
-The job uses [gradle](http://www.gradle.org/) as the build tool.  You don't actually have to download it since a bash and bat wrapper have been provided.  If you have a *nix system simply run `./gradlew --daemon compileGroovy`, and the correct version of gradle will be downloaded for you.  The [spock](http://docs.spockframework.org/en/latest/) testing framework is also configured for you, but you can use plain junit as well.
+The job uses [gradle](http://www.gradle.org/) as the build tool.  You don't actually have to download it since a bash and bat wrapper have been provided.  If you have a *nix system simply run `./gradlew --daemon compileGroovy`, and the correct version of gradle will be downloaded for you.  The [spock](http://docs.spockframework.org/en/latest/) testing framework is also configured for you, but you can use plain junit as well.  `mdoc` leverages gradle for IDE integration and unit testing, and is not required to run a job.
+
+The entry into the job is the `metridoc.groovy` file.  You also have the option of naming the file based on the name of the top level directory.  Assuming you named the root directory `metridoc-job-foo`, the script could be named `foo.groovy`.  The script works the same as discussed in [[Getting Started]], but now a job author can add classes in under `groovy` directory as well, in addition to installing the job, which we will get to later.
+
