@@ -1,4 +1,4 @@
-Although this can be used directly via `includeService`, it is better to simply call `configure()` in the script.  When configure is called, two things happen, all `dataSources` that are configured in `MetridocConfig.groovy` are configured and usable within the script, and the `config` object is created and accessible within the script.
+Although this can be used directly via `includeService`, it is better to simply call `configure()` in the script.  When configure is called, two things happen, all `dataSources` that are configured in `MetridocConfig.groovy` are configured and usable within the script, and the `config` object is created and accessible within the script. To inject a different configuration file, and for more details on `configure()`, see [Getting Started: Configuration](https://github.com/metridoc/metridoc-job/wiki/Getting-started#wiki-configuration).
 
 #### DataSource configuration
 
