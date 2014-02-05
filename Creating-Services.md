@@ -1,2 +1,65 @@
-A service is nothing more than a class with a no arg constructor.  To use a service in `mdoc`, use the `includeService` method.  By doing this, the class will be instantiated while injecting other services, command line arguments and configuration parameters.  `steps` can also be created instead of creating them in the root script.
+A service is nothing more than a class with a no arg constructor.  To use a service in `mdoc`, use the `includeService` method.  By doing this, the class will be instantiated while injecting other services, command line arguments and configuration parameters.  `steps` can also be created instead of creating them in the root script.  Consider the service
 
+```groovy
+package bar
+
+import metridoc.core.Step
+
+class Bar {
+	boolean barFlag = false
+
+	String baz = "not set"
+
+	@Step(description = "runs bar")
+	void runBar() {
+		if(barFlag) {
+			println "barFlag was set"
+		} 
+		else {
+			println "barFlag was not set"
+		}
+
+		println "value of baz is [$baz]"
+	}
+}
+```
+
+and its usage in the root script
+
+```
+configure()
+
+println "hello from foo"
+
+includeService(bar.Bar)
+
+runStep("runBar")
+```
+
+if I run `mdoc .` with no arguments, I would get something like
+
+```
+10:58:43 INFO  - checking if [/Users/tbarker/IdeaProjects/metridoc-job/metridoc-job-cli/src/recipes/beyondScripts/metridoc-job-foo] has mdoc directory
+10:58:43 INFO  - Running ./src/main/groovy/foo.groovy at Wed Feb 05 10:58:43 EST 2014
+hello from foo
+10:58:46 INFO  - profiling [runs bar] start
+barFlag was not set
+value of baz is [not set]
+10:58:46 INFO  - profiling [runs bar] finished 0:00:00.001
+10:58:46 INFO  - Finished running ./src/main/groovy/foo.groovy at Wed Feb 05 10:58:46 EST 2014
+```
+
+But say I run `mdoc . -barFlag --baz=foobar`, I would get something like
+
+```
+10:59:14 INFO  - checking if [/Users/tbarker/IdeaProjects/metridoc-job/metridoc-job-cli/src/recipes/beyondScripts/metridoc-job-foo] has mdoc directory
+10:59:14 INFO  - Running ./src/main/groovy/foo.groovy at Wed Feb 05 10:59:14 EST 2014
+hello from foo
+10:59:17 INFO  - profiling [runs bar] start
+barFlag was set
+value of baz is [foobar]
+10:59:17 INFO  - profiling [runs bar] finished 0:00:00.002
+10:59:17 INFO  - Finished running ./src/main/groovy/foo.groovy at Wed Feb 05 10:59:17 EST 2014
+```
+
+By using `bar.Bar` this way, I have separated out the job logic (including steps), from the script.
