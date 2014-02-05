@@ -141,3 +141,13 @@ class Bar {
 	}
 }
 ```
+
+Services are also injected into other services as well.  So assume you call `includeService` on this class
+
+```groovy
+class Foo {
+  Bar bar
+}
+```
+
+Bar will be injected into foo.  Also, `includeService` looks back at other services that have already been instantiated and injects and new services.
