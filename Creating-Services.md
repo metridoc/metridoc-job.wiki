@@ -68,4 +68,6 @@ By using `bar.Bar` this way, I have separated out the job logic (including steps
 
 Steps in a service can have dependencies just like their scripting version.  Within the scripting annotation, simply add `depends=["step1", "step2"]`.  Instead of using the method name as the step name, you can specify a name with the name variable.
 
+#### More on injection
 
+Annotations can be used to customize injection.  Applying [InjectArg](metridoc-job-core/src/main/groovy/metridoc/core/InjectArg.groovy) to a field allows a job to change the name of what cli or config params apply to the service.
