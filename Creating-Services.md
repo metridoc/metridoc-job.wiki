@@ -151,3 +151,5 @@ class Foo {
 ```
 
 Bar will be injected into foo.  Also, `includeService` looks back at other services that have already been instantiated and injects and new services.
+
+Checkout [[Available Services]] for all services that are available out of the box.
