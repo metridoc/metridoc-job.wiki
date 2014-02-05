@@ -70,4 +70,4 @@ Steps in a service can have dependencies just like their scripting version.  Wit
 
 #### More on injection
 
-Annotations can be used to customize injection.  Applying [InjectArg](metridoc-job-core/src/main/groovy/metridoc/core/InjectArg.groovy) to a field allows a job to change the name of what cli or config params apply to the service.
+Annotations can be used to customize injection.  Applying [InjectArg](/metridoc/metridoc-job/metridoc-job-core/src/main/groovy/metridoc/core/InjectArg.groovy) to a field allows a job to change the name of what cli or config params apply to the service.
