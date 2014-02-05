@@ -61,7 +61,7 @@ import wslite.rest.*
 
 to the top of the root script.
 
-Now checkout [[Creating Services]], [[Available Services]] and [[Streaming API]]
+For more features, go to [[Creating Services]], [[Available Services]] and [[Streaming API]]
 
 
 
