@@ -30,5 +30,7 @@ Rename metridoc-job with whatever name you would want for the job.  The conventi
 
 The job uses [gradle](http://www.gradle.org/) as the build tool.  You don't actually have to download it since a bash and bat wrapper have been provided.  If you have a *nix system simply run `./gradlew --daemon compileGroovy`, and the correct version of gradle will be downloaded for you.  The [spock](http://docs.spockframework.org/en/latest/) testing framework is also configured for you, but you can use plain junit as well.  `mdoc` leverages gradle for IDE integration and unit testing, and is not required to run a job.
 
-The entry into the job is the `metridoc.groovy` file.  You also have the option of naming the file based on the name of the top level directory.  Assuming you named the root directory `metridoc-job-foo`, the script could be named `foo.groovy`.  The script works the same as discussed in [[Getting Started]], but now a job author can add classes in under `groovy` directory as well, in addition to installing the job, which we will get to later.
+The entry into the job is the `metridoc.groovy` file.  You also have the option of naming the file based on the name of the top level directory.  Assuming you named the root directory `metridoc-job-foo`, the script could be named `foo.groovy`.  The script works the same as discussed in [[Getting Started]], but now a job author can add classes in under the `groovy` directory as well.
+
+To run the job simply navigate to the root directory and run `mdoc .`.  If you want to access the job aywhere, you can install it by calling `mdoc install .`.  This will put the job under `~/.metridoc/jobs`.  Assuming the root directory is named `metridoc-job-foo`, one can now run the job anywhere by simply running `mdoc foo`.   
 
