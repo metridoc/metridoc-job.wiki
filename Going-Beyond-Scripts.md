@@ -40,6 +40,10 @@ To run the job simply navigate to the root directory and run `mdoc .`.  If you w
 
 At the root of the job is a README file.  You can use this to document the job which will be outputted by running `mdoc help .`  if you are in the job directory, or `mdoc help foo` if the job is installed. 
 
+#### Add Global jars
+
+You will likely have to add libraries to the classpath, most likely database drivers.  After downloading a jar, you can add it to the classpath by putting it in one of three places: `~/.groovy/lib`, `~/.metridoc/lib` or `~/.metridoc/drivers`.  You can also use the `-lib=/some/path` job option, where all jars under the specified directory will be added. 
+
 #### Dependencies
 
 `mdoc` includes a lot of libraries for various tasks.  All of them are listed here: [[Job Dependencies]].  If you can't find something you are looking for, `mdoc` supports [Groovy Grape](http://groovy.codehaus.org/Grape) in the root script.  Say you wanted to use the [wslite](https://github.com/jwagenleitner/groovy-wslite) library, you can add
