@@ -34,7 +34,13 @@ The entry into the job is the `metridoc.groovy` file.  You also have the option 
 
 #### Running the job
 
-To run the job simply navigate to the root directory and run `mdoc .`.  If you want to access the job aywhere, you can install it by calling `mdoc install .`.  This will put the job under `~/.metridoc/jobs`.  Assuming the root directory is named `metridoc-job-foo`, one can now run the job anywhere by simply running `mdoc foo`.
+To run the job simply navigate to the root directory and run `mdoc .`.  If you want to access the job aywhere, you can install it by calling `mdoc install .`.  This will put the job under `~/.metridoc/jobs`.  Assuming the root directory is named `metridoc-job-foo`, one can now run the job anywhere by simply running `mdoc foo`.  You can also install jobs remotely if they are in a zip file, just supply a url to the zip file.  If the zip file has multiple jobs in it, then you can specify a path as well. Running
+
+```
+mdoc install http://foo.com/foo.zip metridoc-job-bar
+```
+
+would install the job bar located at in the metridoc-job-bar directory of the zip file.  Redirects do not work.  It is recommended to first download it then install it directly, ie `mdoc install foo.zip metridoc-job-bar`.
 
 #### Add README
 
