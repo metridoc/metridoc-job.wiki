@@ -5,10 +5,9 @@
   *  [[GormService]]
   *  [[HibernateService]]
 * [[Going Beyond Scripts]]
+  * [[Creating Services]]  
   * [[Streaming API]]
   * [[Available Libraries]]
-  * [[Publishing / Installing Jobs]]
-  * [[Creating Services]]
   * [[Job Dependencies]]
 
 * Developer Documentation  
