@@ -4,15 +4,6 @@ This library contains the core library for metridoc scripting.  The library sits
 * [CamelGLite](https://github.com/upenn-libraries/camel-glite)
 * [Hibernate](http://hibernate.org)
 
-Table of Contents
-
-* [[Getting Started]]
-* [[Scripting API]]
-* [[Iterator API]]
-* [[Extending Metridoc]]
-* [[Publishing / Installing Jobs]]
-* [[Metridoc Plugins]]
-* [[Metridoc Grails Core]]
 * Developer Documentation  
   * [[Making Contributions]]
   * [[Importing From SVN]]
