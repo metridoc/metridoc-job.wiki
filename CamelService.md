@@ -52,4 +52,36 @@ camelService.consume("sqletl://FOO?dataSource=fooBarDataSource") {resultSet ->
 assert 6 == sql.firstRow("select count(*) as total from baz").total
 ```
 
-from this snippet you can see that `sqletl` can also accept parameterized queries  
+from this snippet you can see that `sqletl` can also accept parameterized queries.
+
+####CamelService Methods
+
+**consume(String endpoint, Closure closure)** - a blocking consume that will consume one message when it becomes available.
+If no message is ever available from the `endpoint`, this method will block forever
+
+**consumeForever(String endpoint, Closure closure)** - consumes messages from the `endpoint` forever.  Every 5 seconds the 
+method checks if the thread has been interrupted and stops if it has.
+
+**consumeForever(String endpoint, long wait, Closure closure)** - same as above, but you can set the period for the 
+interruption check
+
+**addRoutes(RouteBuilder routeBuilder)** - add routes to the underlying camel context
+
+**addRoutes(Closure closure)** - add routes to the underlying camel context using a closure.  A `gdsl` exists to assist in
+code completion in Intellij
+
+**send(String endpoint)** - sends an empty exchange to an endpoint
+
+**send(String endpoint, body)** - sends an exchange with the body
+
+**send(String endpoint, body, Map headers)** - sends an exchange with the body and map
+
+**asyncSend(String endpoint, body)** - asynchronously sends an exchange with the body to an endpoint
+
+**asyncSend(String endpoint, body, Map headers)** - asynchronously sends an exchange with the body and headers to an 
+endpoint  
+
+
+####CamelService bindings
+
+As seen in the `sqletl` example (ie fooBarDataSource), certain camel urls can contain references to objects.  As long as an object is bound to the script, then it is accessible via the url.  Remember, when binding a variable in a script, you should declare it without `def`.  For more details regarding script binding, please see the groovy [documentation](http://groovy.codehaus.org/Scoping+and+the+Semantics+of+%22def%22).
