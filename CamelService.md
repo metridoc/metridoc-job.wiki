@@ -96,6 +96,7 @@ As seen in the `sqletl` example (ie fooBarDataSource), certain camel urls can co
 
 When consuming a message, `CamelService` will attempt to convert the incoming data to whatever is specified by the closure. The raw message is a camel Exchange. Assuming that the body of the exchange is a String, the following examples would be valid:
 
+```groovy
 //grabbing exchange
 consume {Exchange exchange ->
     //do something
@@ -104,4 +105,6 @@ consume {Exchange exchange ->
 consume {String exchange ->
     //do something
 }
+```
+
 Behind the scenes, CamelGLite tries to convert the message using camel's conversion tools, if it fails a GroovyCastException is thrown.
