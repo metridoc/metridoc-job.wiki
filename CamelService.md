@@ -97,14 +97,23 @@ As seen in the `sqletl` example (ie fooBarDataSource), certain camel urls can co
 When consuming a message, `CamelService` will attempt to convert the incoming data to whatever is specified by the closure. The raw message is a camel Exchange. Assuming that the body of the exchange is a String, the following examples would be valid:
 
 ```groovy
+//mdoc https://raw.github.com/metridoc/metridoc-job/master/metridoc-job-cli/src/recipes/beyondScripts/camelExamples/camelDataConversions.groovy
+
+import metridoc.core.services.CamelService
+import org.apache.camel.Exchange
+
+def service = includeService(CamelService)
+
+service.send("seda:foo", "bar1")
+service.send("seda:foo", "bar2")
 //grabbing exchange
-consume {Exchange exchange ->
-    //do something
+service.consume("seda:foo") {Exchange exchange ->
+    println exchange.in.body
 }
 //grabbing exchange
-consume {String exchange ->
-    //do something
+service.consume("seda:foo") {String message ->
+    println message
 }
 ```
 
-Behind the scenes, CamelGLite tries to convert the message using camel's conversion tools, if it fails a GroovyCastException is thrown.
+Behind the scenes, `CamelService` tries to convert the message using camel's conversion tools, if it fails a GroovyCastException is thrown.
