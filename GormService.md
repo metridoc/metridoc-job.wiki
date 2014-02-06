@@ -1,0 +1,3 @@
+[GormService](https://github.com/metridoc/metridoc-job/blob/master/metridoc-tool-gorm/src/main/groovy/metridoc/service/gorm/GormService.groovy) allows a job to use grails' orm [GORM](http://grails.org/doc/latest/guide/GORM.html).  The grails documentation directly applies in `mdoc`, with the exception that transactions have to be directly instantiated and every entity must have the class level annotation @grails.persistence.Entity.  Consider this example
+
+  
