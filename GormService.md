@@ -13,7 +13,26 @@ dataSource = DataSourceConfigUtil.embeddedDataSource
 
 //will used the bound dataSource above.  If not set, it will use the default dataSource defined in
 // ~/.metridoc/MetridocConfig.groovy
+
+
 def service = includeService(GormService)
+
+@Entity
+class Foo {
+    String bar
+}
+
+@Entity
+class FooWithConstraints {
+    String bar
+    int foo
+    String baz
+
+    static constraints = {
+        bar maxSize: 10
+        foo max:15
+    }
+}
 service.enableFor(Foo, FooWithConstraints)
 
 Foo.withTransaction {
@@ -55,22 +74,7 @@ FooWithConstraints.withTransaction {
 assert 1 == FooWithConstraints.count()
 log.info "1 fooWithConstraints was inserted"
 
-@Entity
-class Foo {
-    String bar
-}
 
-@Entity
-class FooWithConstraints {
-    String bar
-    int foo
-    String baz
-
-    static constraints = {
-        bar maxSize: 10
-        foo max:15
-    }
-}
 ```
 
 When calling `enableFor`, the entity classes are transformed to work with the database.  In this example we are using an embedded data source.  If we were to call `configure()`, then we could use the default `dataSource`.  When configuring the `dataSource` if you have something like
