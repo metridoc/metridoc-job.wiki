@@ -46,3 +46,5 @@ assert 1 == sql.firstRow("select count(*) as total from FOOBAR where bam = 4").t
 assert 1 == sql.firstRow("select count(*) as total from FOOBAR where bam = 6").total
 assert 1 == sql.firstRow("select count(*) as total from FOOBAR where bam = 8").total
 ```
+
+While migrating data from `FOO` to `FOOBAR`, we accept only values that are positive and a map is created that doubles `bar` and renames it to `bam`.  
