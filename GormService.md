@@ -33,6 +33,7 @@ class FooWithConstraints {
         foo max:15
     }
 }
+
 service.enableFor(Foo, FooWithConstraints)
 
 Foo.withTransaction {
