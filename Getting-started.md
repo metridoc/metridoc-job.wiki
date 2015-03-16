@@ -16,11 +16,11 @@ Our short term goal is to get all repos related to the command line tool (prepen
 
 #### Installing MetriDoc Command Line Tool
 
-If you have access to a bash enabled terminal, you can call `curl -s https://raw.github.com/metridoc/metridoc-job/master/install-mdoc.sh | sh`.  This will download and install the command line utility under `HOME/.metridoc/cli`.  Going forward, you can use this script to upgrade metridoc as well.  So instead of coming here to copy and paste the curl command, you could put the following into you `.bash_profile`
+If you have access to a bash enabled terminal, you can call `curl -s https://raw.githubusercontent.com/metridoc/metridoc-job/master/install-mdoc.sh | sh`.  This will download and install the command line utility under `HOME/.metridoc/cli`.  Going forward, you can use this script to upgrade metridoc as well.  So instead of coming here to copy and paste the curl command, you could put the following into you `.bash_profile`
 
 ```bash
 function upgradeMetridoc {
-	curl -s https://raw.github.com/metridoc/metridoc-job/master/install-mdoc.sh | sh
+	curl -s https://raw.githubusercontent.com/metridoc/metridoc-job/master/install-mdoc.sh | sh
 }
 ```
 
@@ -40,14 +40,14 @@ To make sure mdoc is working simply type `mdoc` on the command line.  You should
 
 `mdoc` is nothing more than a groovy wrapper with some extra libraries.  So anything you can do in groovy you can do in with `mdoc`.  Therefore the simplest hello world script would be `println "Hello World"`.  Assuming you put this into the file `hello.groovy`, you could run `mdoc hello.groovy`.  Since mdoc can run remote scripts, you can also run 
 
-`mdoc https://raw.github.com/metridoc/metridoc-job/master/metridoc-job-cli/src/recipes/hello/Hello.groovy`
+`mdoc https://raw.githubusercontent.com/metridoc/metridoc-job/master/metridoc-job-cli/src/recipes/basics/Hello.groovy`
 
 #### Steps
 
 Most jobs consist of 1 or more steps.  Each step consists of a name, description, optional dependencies and a block of code.  When chained together, the steps create a pipeline of work.  
 
 ```groovy
-//mdoc https://raw.github.com/metridoc/metridoc-job/master/metridoc-job-cli/src/recipes/basics/Steps.groovy
+//mdoc https://raw.githubusercontent.com/metridoc/metridoc-job/master/metridoc-job-cli/src/recipes/basics/Steps.groovy
 
 step(foo: "running foo") {
    println "foo has run"
@@ -63,7 +63,7 @@ runStep("bar")
 Steps can only be run once, so consider this script:
 
 ```groovy
-//mdoc https://raw.github.com/metridoc/metridoc-job/master/metridoc-job-cli/src/recipes/basics/StepsDeps.groovy
+//mdoc https://raw.githubusercontent.com/metridoc/metridoc-job/master/metridoc-job-cli/src/recipes/basics/StepsDeps.groovy
 
 step(foo: "running foo") {
    println "foo has run"
@@ -103,7 +103,7 @@ Despite foobar and bar both depending on foo, foo only ran once.  Say foo needed
 a `configure()` method is provided to load the default configuration at `~/.metridoc/MetridocConfig.groovy` and parse any command line arguments.
 
 ```groovy
-//mdoc https://raw.github.com/metridoc/metridoc-job/master/metridoc-job-cli/src/recipes/basics/CommandLine.groovy --foo --bar=bam nonFlagParam
+//mdoc https://raw.githubusercontent.com/metridoc/metridoc-job/master/metridoc-job-cli/src/recipes/basics/CommandLine.groovy --foo --bar=bam nonFlagParam
 
 configure()
 
